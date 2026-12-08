@@ -1,0 +1,70 @@
+:root { --fond:#f4efe4; --papier:#fffdf8; --encre:#2c2521; --doux:#7a6f66; --trait:#e0d7c6; --accent:#8e2f3c; --juste:#2f7d4f; --faux:#b3372f; --mer:#dfe9ea; --vierge:#e9e2d2; }
+@media (prefers-color-scheme: dark) { :root { --fond:#1b1917; --papier:#26221f; --encre:#f0e9dd; --doux:#a89d92; --trait:#3d3732; --accent:#e0808c; --juste:#6cc48e; --faux:#ee8178; --mer:#1f2a2d; --vierge:#4a443d; } }
+* { box-sizing:border-box; margin:0; padding:0; }
+[hidden] { display:none !important; }
+html, body { height:100%; overflow:hidden; }
+body { display:flex; flex-direction:column; background:var(--fond); color:var(--encre); font:15px/1.5 -apple-system, "Segoe UI", sans-serif; -webkit-tap-highlight-color:transparent; }
+button, input { font:inherit; color:inherit; }
+button { cursor:pointer; }
+header { position:relative; padding:calc(env(safe-area-inset-top) + 8px) 14px 6px; border-bottom:1px solid var(--trait); }
+.haut { display:flex; gap:12px; align-items:center; justify-content:space-between; }
+h1, h2 { font-family:Georgia, "Times New Roman", serif; font-weight:600; }
+h1 { font-size:19px; white-space:nowrap; }
+#recherche { flex:1; max-width:320px; min-width:0; padding:6px 12px; border:1px solid var(--trait); border-radius:20px; background:var(--papier); font-size:16px; }
+nav { display:flex; gap:6px; margin:8px 0 6px; overflow-x:auto; scrollbar-width:none; }
+nav button, .puce { border:1px solid var(--trait); background:var(--papier); border-radius:20px; padding:5px 13px; white-space:nowrap; }
+nav button.actif { background:var(--accent); border-color:var(--accent); color:var(--papier); }
+.jauge { height:5px; background:var(--vierge); border-radius:3px; overflow:hidden; }
+#barre { height:100%; width:0; background:var(--accent); transition:width .4s; }
+#compteur { font-size:12px; color:var(--doux); margin-top:2px; }
+#resultats { position:absolute; z-index:30; right:14px; top:calc(env(safe-area-inset-top) + 46px); width:min(340px, 92vw); max-height:60vh; overflow:auto; list-style:none; background:var(--papier); border:1px solid var(--trait); border-radius:12px; box-shadow:0 8px 24px #0003; }
+#resultats button { display:block; width:100%; text-align:left; background:none; border:0; padding:8px 12px; }
+#resultats small { color:var(--doux); margin-left:6px; }
+main { flex:1; display:flex; min-height:0; position:relative; }
+#zone-carte { flex:1; position:relative; background:var(--mer); min-width:0; }
+#carte { width:100%; height:100%; display:block; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
+#carte path.zone { stroke:var(--papier); stroke-width:1; vector-effect:non-scaling-stroke; cursor:pointer; transition:fill-opacity .2s; }
+#carte path.zone:hover { filter:brightness(1.1); }
+#carte path.contour { fill:none; stroke:var(--encre); stroke-opacity:.55; stroke-width:1.2; vector-effect:non-scaling-stroke; pointer-events:none; }
+#carte path.choisi { fill:none; stroke:var(--encre); stroke-width:2.8; vector-effect:non-scaling-stroke; pointer-events:none; }
+#carte circle { stroke:var(--papier); vector-effect:non-scaling-stroke; stroke-width:1.5; cursor:pointer; }
+#carte circle.choisi { stroke:var(--encre); stroke-width:3; }
+#carte text { fill:var(--encre); paint-order:stroke; stroke:var(--papier); stroke-linejoin:round; text-anchor:middle; pointer-events:none; font-weight:600; }
+.zoom { position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:6px; }
+.zoom button { width:38px; height:38px; border-radius:10px; border:1px solid var(--trait); background:var(--papier); font-size:20px; }
+#consigne { position:absolute; left:10px; right:58px; top:10px; background:var(--accent); color:var(--papier); padding:10px 14px; border-radius:12px; font-weight:600; box-shadow:0 4px 14px #0003; }
+#legende { position:absolute; left:10px; bottom:8px; display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--doux); pointer-events:none; }
+#legende i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; }
+aside { width:390px; background:var(--papier); border-left:1px solid var(--trait); display:flex; flex-direction:column; min-height:0; }
+#poignee { display:none; }
+#contenu { overflow:auto; padding:16px 18px calc(env(safe-area-inset-bottom) + 24px); -webkit-overflow-scrolling:touch; }
+h2 { font-size:23px; line-height:1.2; }
+h3 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin:18px 0 6px; }
+.sous { color:var(--doux); }
+.accroche { margin-top:8px; }
+ul.liste { list-style:none; }
+ul.liste li { padding:5px 0; border-bottom:1px solid var(--trait); }
+.puces { display:flex; flex-wrap:wrap; gap:6px; }
+.puces .puce { font-size:14px; }
+.puce.ok { border-color:var(--juste); color:var(--juste); }
+.savais { margin-top:18px; padding:12px 14px; border-left:3px solid var(--accent); background:var(--fond); border-radius:0 10px 10px 0; }
+.principal { display:block; width:100%; margin-top:14px; padding:11px; border:0; border-radius:12px; background:var(--accent); color:var(--papier); font-weight:600; }
+.secondaire { display:block; width:100%; margin-top:8px; padding:9px; border:1px solid var(--trait); border-radius:12px; background:none; }
+.etat { margin-top:6px; font-size:13px; color:var(--doux); }
+.reponse { display:block; width:100%; text-align:left; margin-top:8px; padding:11px 13px; border:1px solid var(--trait); border-radius:12px; background:var(--fond); }
+.reponse.juste { border-color:var(--juste); background:color-mix(in srgb, var(--juste) 18%, var(--papier)); }
+.reponse.faux { border-color:var(--faux); background:color-mix(in srgb, var(--faux) 18%, var(--papier)); }
+.reponse:disabled { cursor:default; opacity:1; }
+details summary { cursor:pointer; padding:6px 0; }
+.lien { background:none; border:0; color:var(--accent); padding:0; text-align:left; text-decoration:underline; }
+
+@media (max-width:760px) {
+  main { flex-direction:column; }
+  aside { width:auto; height:40%; border-left:0; border-top:1px solid var(--trait); border-radius:16px 16px 0 0; transition:height .2s; }
+  aside.grand { height:78%; }
+  #poignee { display:block; width:100%; background:none; border:0; padding:10px 0 4px; }
+  #poignee::after { content:""; display:block; width:44px; height:5px; margin:auto; border-radius:3px; background:var(--trait); }
+  #contenu { padding-top:6px; }
+  h1 { font-size:16px; }
+  #legende { font-size:11px; }
+}

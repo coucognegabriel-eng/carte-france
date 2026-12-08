@@ -1,0 +1,82 @@
+// Vignobles et fromages. Positions : [latitude, longitude].
+// aoc : [nom, lat, lon, couleurs, cépages, à retenir]
+window.VINS = [
+ { id:"alsace", nom:"Alsace", deps:["67","68"], couleur:"#c9a227", cepages:"Riesling, gewurztraminer, pinot gris, muscat, pinot blanc, pinot noir", accord:"Choucroute, munster (gewurztraminer), poissons (riesling)", savais:"En Alsace, le vin porte surtout le nom du cépage, et la bouteille est la « flûte ».",
+  aoc:[["Alsace Grand Cru",48.19,7.30,"Blanc surtout, rouge","Riesling, gewurztraminer, pinot gris, muscat ; pinot noir","51 lieux-dits classés. Rouge depuis 2022, seulement au Hengst et au Kirchberg de Barr."],["Crémant d'Alsace",48.40,7.45,"Effervescent","Pinot blanc, pinot noir, riesling…","Méthode traditionnelle."]] },
+ { id:"champagne", nom:"Champagne", deps:["51","10","02"], couleur:"#d9bd5b", cepages:"Chardonnay, pinot noir, meunier", accord:"Apéritif, fruits de mer, volaille ; chaource", savais:"La seconde fermentation en bouteille crée les bulles : c'est la méthode champenoise.",
+  aoc:[["Champagne",49.05,3.96,"Effervescent (blanc, rosé)","Surtout chardonnay, pinot noir, meunier","Montagne de Reims, Vallée de la Marne, Côte des Blancs, Côte des Bar."],["Coteaux Champenois",48.96,4.01,"Rouge, blanc, rosé","Chardonnay, pinot noir, meunier","Vins tranquilles de Champagne."],["Rosé des Riceys",47.99,4.37,"Rosé","Pinot noir","Rosé tranquille rare, dans l'Aube."]] },
+ { id:"bourgogne", nom:"Bourgogne", deps:["89","21","71"], couleur:"#8e2f3c", cepages:"Pinot noir (rouges), chardonnay et aligoté (blancs)", accord:"Bœuf bourguignon, volaille à la crème, escargots", savais:"Un « climat » est une parcelle précise : les climats de Bourgogne sont à l'UNESCO.",
+  aoc:[["Chablis",47.81,3.80,"Blanc","Chardonnay","Minéral : huîtres et poissons."],["Gevrey-Chambertin",47.23,4.97,"Rouge","Pinot noir","Côte de Nuits, puissant : gibier."],["Vosne-Romanée",47.16,4.95,"Rouge","Pinot noir","Village de la Romanée-Conti."],["Pommard",46.99,4.78,"Rouge","Pinot noir","Côte de Beaune."],["Meursault",46.93,4.73,"Blanc","Chardonnay","Blanc ample : poissons nobles, volaille."],["Mercurey",46.83,4.72,"Rouge, blanc","Pinot noir, chardonnay","Côte chalonnaise."],["Pouilly-Fuissé",46.28,4.76,"Blanc","Chardonnay","Mâconnais."]] },
+ { id:"beaujolais", nom:"Beaujolais", deps:["69"], couleur:"#b2455a", cepages:"Gamay (rouges), chardonnay (blancs)", accord:"Charcuteries lyonnaises, volaille", savais:"Le Beaujolais nouveau sort le troisième jeudi de novembre.",
+  aoc:[["Morgon",46.17,4.68,"Rouge","Gamay","Un des 10 crus, de garde."],["Fleurie",46.19,4.70,"Rouge","Gamay","Cru floral et souple."],["Moulin-à-Vent",46.23,4.74,"Rouge","Gamay","Cru le plus charpenté."],["Brouilly",46.10,4.66,"Rouge","Gamay","Le plus vaste des crus."]] },
+ { id:"jura", nom:"Jura", deps:["39"], couleur:"#b9812b", cepages:"Savagnin, chardonnay, poulsard, trousseau, pinot noir", accord:"Vin jaune avec Comté, noix, poulet aux morilles", savais:"Le vin jaune vieillit au moins 6 ans sous un voile de levures ; il se vend en clavelin de 62 cl.",
+  aoc:[["Arbois",46.90,5.77,"Rouge, blanc, rosé, jaune","Savagnin, chardonnay, poulsard, trousseau","Première AOC viticole du Jura (1936)."],["Château-Chalon",46.75,5.63,"Jaune","Savagnin","Uniquement du vin jaune."],["L'Étoile",46.71,5.53,"Blanc, jaune","Chardonnay, savagnin","Petit vignoble de blancs."],["Macvin du Jura",46.80,5.68,"Vin de liqueur","Moût + marc du Jura","À servir frais, apéritif ou dessert."]] },
+ { id:"savoie", nom:"Savoie et Bugey", deps:["73","74","01"], couleur:"#7d9a8c", cepages:"Jacquère, altesse (roussette), mondeuse, gamay", accord:"Fondue, raclette, poissons de lac", savais:"Des vignes poussent ici sur des pentes de montagne et au bord des lacs.",
+  aoc:[["Vin de Savoie (Apremont)",45.51,5.95,"Blanc","Jacquère","Vif : idéal avec la fondue."],["Roussette de Savoie",45.69,5.82,"Blanc","Altesse","Plus rond et aromatique."],["Seyssel",45.96,5.83,"Blanc, effervescent","Altesse, molette","Au bord du Rhône."],["Bugey",45.87,5.68,"Rouge, blanc, rosé, effervescent","Gamay, chardonnay…","Dont le Cerdon, rosé pétillant."]] },
+ { id:"rhone", nom:"Vallée du Rhône", deps:["07","26","84","30"], couleur:"#7a2430", cepages:"Syrah (nord), grenache, mourvèdre (sud), viognier, marsanne, roussanne", accord:"Gibier, daube, agneau aux herbes", savais:"Au nord la syrah règne presque seule ; au sud on assemble plusieurs cépages.",
+  aoc:[["Côte-Rôtie",45.49,4.81,"Rouge","Syrah (et un peu de viognier)","Coteaux très pentus."],["Condrieu",45.46,4.77,"Blanc","Viognier","Parfums d'abricot."],["Hermitage",45.07,4.84,"Rouge, blanc","Syrah ; marsanne, roussanne","Grand vin de garde."],["Châteauneuf-du-Pape",44.06,4.83,"Rouge, blanc","Grenache et 12 autres cépages autorisés","Célèbres galets roulés."],["Gigondas",44.16,5.00,"Rouge, rosé, blanc","Grenache (rouge, rosé), clairette (blanc)","Au pied des Dentelles de Montmirail. Blanc depuis le millésime 2023."],["Tavel",44.01,4.70,"Rosé","Grenache, cinsault","Appellation 100 % rosé."],["Muscat de Beaumes-de-Venise",44.12,5.03,"Vin doux naturel","Muscat","Dessert aux fruits."]] },
+ { id:"provence", nom:"Provence", deps:["13","83","06"], couleur:"#e08a7a", cepages:"Grenache, cinsault, syrah, mourvèdre, rolle (vermentino)", accord:"Cuisine à l'huile d'olive, poissons grillés, bouillabaisse", savais:"La Provence est la grande région française du rosé.",
+  aoc:[["Côtes de Provence",43.47,6.36,"Rosé, rouge, blanc","Grenache, cinsault, syrah","La plus vaste de la région."],["Bandol",43.14,5.75,"Rouge, rosé, blanc","Mourvèdre","Rouges de garde."],["Cassis",43.21,5.54,"Blanc surtout","Marsanne, clairette","Parfait avec la bouillabaisse."],["Palette",43.52,5.50,"Rouge, blanc, rosé","Grenache, mourvèdre, clairette","Minuscule, près d'Aix."],["Bellet",43.73,7.21,"Rouge, blanc, rosé","Braquet, folle noire, rolle","Vignoble dans la ville de Nice."]] },
+ { id:"corse", nom:"Corse", deps:["2A","2B"], couleur:"#a65a3a", cepages:"Niellucciu, sciaccarellu, vermentinu", accord:"Charcuterie corse, sanglier, brocciu", savais:"Le niellucciu est proche du sangiovese italien.",
+  aoc:[["Patrimonio",42.70,9.36,"Rouge, blanc, rosé","Niellucciu, vermentinu","Première AOC de Corse."],["Ajaccio",41.96,8.80,"Rouge, blanc, rosé","Sciaccarellu","Rouges fins et épicés."],["Muscat du Cap Corse",42.89,9.38,"Vin doux naturel","Muscat à petits grains","Au nord de l'île."]] },
+ { id:"languedoc", nom:"Languedoc-Roussillon", deps:["34","11","66"], couleur:"#9c3d52", cepages:"Carignan, grenache, syrah, mourvèdre, cinsault", accord:"Cassoulet, grillades ; vins doux avec le chocolat", savais:"Limoux revendique des vins effervescents antérieurs au champagne.",
+  aoc:[["Corbières",43.09,2.72,"Rouge, rosé, blanc","Carignan, grenache, syrah","Rouges charpentés."],["Minervois",43.35,2.75,"Rouge, rosé, blanc","Syrah, grenache, carignan","Entre Narbonne et Carcassonne."],["Faugères",43.57,3.19,"Rouge, rosé, blanc","Grenache, syrah","Sols de schistes."],["Picpoul de Pinet",43.41,3.51,"Blanc","Piquepoul","Avec les huîtres de Bouzigues."],["Blanquette de Limoux",43.05,2.22,"Effervescent","Mauzac","Vin à bulles très ancien."],["Banyuls",42.48,3.13,"Vin doux naturel","Grenache","Accord classique : chocolat."],["Maury",42.81,2.59,"Vin doux naturel, rouge sec","Grenache","Roussillon."]] },
+ { id:"sudouest", nom:"Sud-Ouest", deps:["24","47","46","81","82","32","31","64","65","40","12"], couleur:"#6d2e4a", cepages:"Malbec (côt), tannat, négrette, petit et gros manseng, mauzac", accord:"Magret, confit, cassoulet, foie gras (liquoreux)", savais:"Le tannat de Madiran est réputé très tannique, d'où son nom.",
+  aoc:[["Bergerac",44.85,0.48,"Rouge, blanc, rosé","Merlot, cabernets, sémillon","Voisin du Bordelais."],["Monbazillac",44.79,0.49,"Liquoreux","Sémillon, sauvignon, muscadelle","Foie gras."],["Cahors",44.47,1.38,"Rouge","Malbec","Le « vin noir »."],["Gaillac",43.90,1.90,"Rouge, blanc, effervescent","Mauzac, duras, braucol","Un des plus anciens vignobles."],["Fronton",43.84,1.39,"Rouge, rosé","Négrette","Le vin des Toulousains."],["Madiran",43.55,-0.06,"Rouge","Tannat","Puissant : confit de canard."],["Jurançon",43.28,-0.45,"Blanc sec et moelleux","Petit et gros manseng","Baptême d'Henri IV."],["Irouléguy",43.18,-1.30,"Rouge, rosé, blanc","Tannat, cabernet franc","Vignoble basque."]] },
+ { id:"bordeaux", nom:"Bordelais", deps:["33"], couleur:"#5e1626", cepages:"Merlot, cabernet-sauvignon, cabernet franc ; sémillon, sauvignon", accord:"Agneau de Pauillac, entrecôte ; liquoreux avec foie gras", savais:"Le classement des crus du Médoc date de 1855.",
+  aoc:[["Médoc / Pauillac",45.20,-0.75,"Rouge","Cabernet-sauvignon dominant","Lafite, Latour, Mouton Rothschild."],["Margaux",45.04,-0.68,"Rouge","Cabernet-sauvignon","Élégance."],["Pessac-Léognan",44.76,-0.63,"Rouge, blanc","Cabernets, merlot, sauvignon","Château Haut-Brion."],["Sauternes",44.53,-0.34,"Liquoreux","Sémillon surtout","Pourriture noble (botrytis)."],["Saint-Émilion",44.89,-0.16,"Rouge","Merlot dominant","Rive droite, village à l'UNESCO."],["Pomerol",44.93,-0.20,"Rouge","Merlot","Petrus."],["Entre-deux-Mers",44.75,-0.20,"Blanc sec, rouge","Sauvignon, sémillon (blanc) ; cépages bordelais (rouge)","Blanc avec les huîtres d'Arcachon. Rouge reconnu en 2023."]] },
+ { id:"charentes", nom:"Charentes (Cognac)", deps:["16","17"], couleur:"#a9682a", cepages:"Ugni blanc surtout", accord:"Digestif ; Pineau des Charentes à l'apéritif ou avec le melon", savais:"La « part des anges » est le cognac qui s'évapore pendant le vieillissement en fût.",
+  aoc:[["Cognac",45.70,-0.33,"Eau-de-vie","Ugni blanc","Double distillation ; VS, VSOP, XO."],["Pineau des Charentes",45.62,-0.55,"Vin de liqueur","Moût + cognac","Blanc ou rosé."]] },
+ { id:"loire", nom:"Val de Loire", deps:["44","85","49","37","41","45","18","58","63"], couleur:"#4f8a8b", cepages:"Chenin, sauvignon, melon de Bourgogne ; cabernet franc, gamay", accord:"Fromages de chèvre (sauvignon), poissons au beurre blanc", savais:"C'est le plus long vignoble de France, le long du fleuve jusqu'à l'océan.",
+  aoc:[["Muscadet Sèvre et Maine",47.12,-1.28,"Blanc","Melon de Bourgogne","Élevé « sur lie » : fruits de mer."],["Savennières",47.38,-0.66,"Blanc","Chenin","Grand blanc sec d'Anjou."],["Coteaux du Layon",47.20,-0.62,"Liquoreux","Chenin","Desserts, foie gras."],["Saumur-Champigny",47.22,-0.02,"Rouge","Cabernet franc","Fruité."],["Chinon",47.17,0.24,"Rouge, blanc, rosé","Cabernet franc","Pays de Rabelais."],["Vouvray",47.41,0.80,"Blanc, effervescent","Chenin","Sec à moelleux."],["Sancerre",47.33,2.84,"Blanc, rouge, rosé","Sauvignon, pinot noir","Avec le crottin de Chavignol."],["Pouilly-Fumé",47.28,2.96,"Blanc","Sauvignon","Notes « pierre à fusil »."]] }
+];
+
+// "nom|lait|famille|lat|lon|région|accord|à retenir"
+window.FROMAGES = `Abondance|vache|Pâte pressée cuite|46.28|6.72|84|Vin blanc de Savoie|Souvent dit « mi-cuit » ; talon concave, goût de noisette.
+Banon|chèvre|Pâte molle|44.04|5.63|93|Blanc de Provence|Plié dans des feuilles de châtaignier.
+Beaufort|vache|Pâte pressée cuite|45.72|6.57|84|Roussette de Savoie|Meule au talon creux, le « prince des gruyères ».
+Bleu d'Auvergne|vache|Pâte persillée|45.55|2.80|84|Vin doux ou liquoreux|Moisissures bleues obtenues avec du Penicillium roqueforti.
+Bleu de Gex|vache|Pâte persillée|46.33|6.06|84|Vin jaune ou blanc du Jura|Aussi appelé bleu du Haut-Jura.
+Bleu des Causses|vache|Pâte persillée|44.10|3.08|76|Banyuls, vin moelleux|Affiné dans des caves naturelles des Causses.
+Bleu du Vercors-Sassenage|vache|Pâte persillée|45.07|5.55|84|Blanc moelleux|Bleu doux du massif du Vercors.
+Brie de Meaux|vache|Pâte molle à croûte fleurie|48.96|2.88|11|Champagne ou rouge léger|Élu « roi des fromages » au congrès de Vienne (1815).
+Brie de Melun|vache|Pâte molle à croûte fleurie|48.54|2.66|11|Rouge de Bourgogne|Plus petit et plus corsé que le brie de Meaux.
+Brocciu|brebis ou chèvre|Fromage de lactosérum|42.30|9.15|94|Vin blanc corse|Se mange frais ; base du fiadone.
+Brousse du Rove|chèvre|Fromage frais|43.37|5.25|93|Blanc de Cassis|Fabriqué avec le lait des chèvres du Rove.
+Camembert de Normandie|vache|Pâte molle à croûte fleurie|48.90|0.19|28|Cidre|Lait cru, moulé à la louche.
+Cantal|vache|Pâte pressée non cuite|45.05|2.68|84|Rouge léger d'Auvergne|Jeune, entre-deux ou vieux.
+Chabichou du Poitou|chèvre|Pâte molle à croûte naturelle|46.60|0.05|75|Blanc du Haut-Poitou|En forme de bonde (petit tronc de cône).
+Chaource|vache|Pâte molle à croûte fleurie|48.06|4.14|44|Champagne|Cœur crayeux et crémeux.
+Charolais|chèvre|Pâte molle à croûte naturelle|46.44|4.28|27|Mâcon blanc|Petit tonneau de chèvre de Saône-et-Loire.
+Chavignol|chèvre|Pâte molle à croûte naturelle|47.34|2.80|24|Sancerre blanc|Le célèbre « crottin ».
+Chevrotin|chèvre|Pâte pressée non cuite|45.94|6.43|84|Blanc de Savoie|Cousin du reblochon, au lait de chèvre.
+Comté|vache|Pâte pressée cuite|46.75|6.00|27|Vin jaune|Lait cru de vaches montbéliardes et simmental françaises.
+Époisses|vache|Pâte molle à croûte lavée|47.51|4.17|27|Blanc de Bourgogne|Croûte orangée lavée au marc de Bourgogne.
+Fourme d'Ambert|vache|Pâte persillée|45.55|3.74|84|Vin moelleux|Haut cylindre, bleu très doux.
+Fourme de Montbrison|vache|Pâte persillée|45.61|4.07|84|Rouge du Forez|Croûte orangée, égouttée sur des gouttières en bois.
+Laguiole|vache|Pâte pressée non cuite|44.68|2.85|76|Rouge de Marcillac|Fromage de l'Aubrac, base de l'aligot (tome fraîche).
+Langres|vache|Pâte molle à croûte lavée|47.86|5.33|44|Marc ou champagne|Le creux du dessus s'appelle la « fontaine ».
+Livarot|vache|Pâte molle à croûte lavée|49.01|0.15|28|Cidre, calvados|Surnommé « le colonel » à cause de ses cinq bandes.
+Mâconnais|chèvre|Pâte molle à croûte naturelle|46.37|4.70|27|Mâcon blanc|Petit chèvre du sud de la Bourgogne.
+Maroilles|vache|Pâte molle à croûte lavée|50.13|3.76|32|Bière du Nord|Carré orangé, né dans une abbaye.
+Mont d'Or|vache|Pâte molle à croûte lavée|46.78|6.30|27|Blanc du Jura|Saisonnier, cerclé d'épicéa ; aussi appelé vacherin du Haut-Doubs.
+Morbier|vache|Pâte pressée non cuite|46.54|6.02|27|Blanc ou rouge du Jura|Raie noire au centre (charbon végétal).
+Munster|vache|Pâte molle à croûte lavée|48.04|7.14|44|Gewurztraminer|Souvent servi avec du cumin.
+Neufchâtel|vache|Pâte molle à croûte fleurie|49.73|1.44|28|Cidre|Souvent en forme de cœur.
+Ossau-Iraty|brebis|Pâte pressée non cuite|43.10|-0.80|75|Jurançon, confiture de cerises noires|Fromage du Pays basque et du Béarn.
+Pélardon|chèvre|Pâte molle à croûte naturelle|44.12|3.75|76|Blanc du Languedoc|Petit palet des Cévennes.
+Picodon|chèvre|Pâte molle à croûte naturelle|44.62|4.90|84|Blanc des Côtes du Rhône|Ardèche et Drôme.
+Pont-l'Évêque|vache|Pâte molle à croûte lavée|49.29|0.19|28|Cidre|Carré, un des plus anciens de Normandie.
+Pouligny-Saint-Pierre|chèvre|Pâte molle à croûte naturelle|46.68|1.04|24|Blanc de Touraine|Surnommé la « pyramide » ou la « tour Eiffel ».
+Reblochon|vache|Pâte pressée non cuite|45.90|6.42|84|Blanc de Savoie|Son nom vient de la seconde traite (« reblocher »).
+Rigotte de Condrieu|chèvre|Pâte molle à croûte naturelle|45.42|4.65|84|Condrieu|Tout petit chèvre du massif du Pilat.
+Rocamadour|chèvre|Pâte molle à croûte naturelle|44.80|1.62|76|Cahors ou blanc moelleux|Petit disque, souvent servi chaud sur salade.
+Roquefort|brebis|Pâte persillée|43.98|2.99|76|Liquoreux (Sauternes)|Lait cru de brebis, affiné dans les caves du Combalou.
+Saint-Nectaire|vache|Pâte pressée non cuite|45.59|2.99|84|Rouge d'Auvergne|Affiné sur paille de seigle à l'origine.
+Sainte-Maure de Touraine|chèvre|Pâte molle à croûte naturelle|47.11|0.62|24|Vouvray ou Chinon|Bûche traversée par une paille gravée.
+Salers|vache|Pâte pressée non cuite|45.14|2.49|84|Rouge fruité|Fabriqué à la ferme, seulement à la saison de l'herbe.
+Selles-sur-Cher|chèvre|Pâte molle à croûte naturelle|47.28|1.55|24|Blanc de Touraine|Croûte cendrée.
+Tome des Bauges|vache|Pâte pressée non cuite|45.68|6.14|84|Rouge de Savoie|Du massif des Bauges.
+Valençay|chèvre|Pâte molle à croûte naturelle|47.16|1.57|24|Valençay blanc|Pyramide tronquée et cendrée.`.split("\n").map(l => { const [nom, lait, famille, lat, lon, reg, accord, retenir] = l.split("|"); // l'id vient du nom : on peut ajouter ou déplacer un fromage sans mélanger la progression
+ const id = nom.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]+/g, "-");
+ return { id, nom, lait, famille, lat:+lat, lon:+lon, reg, accord, retenir }; });

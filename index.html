@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terroirs de France</title>
+<meta name="theme-color" content="#f4efe4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Terroirs">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="haut">
+    <h1>Terroirs de France</h1>
+    <input id="recherche" type="search" placeholder="Chercher : Chablis, Comté, Brest…" autocomplete="off">
+  </div>
+  <nav id="onglets"></nav>
+  <div class="jauge"><div id="barre"></div></div>
+  <div id="compteur"></div>
+  <ul id="resultats" hidden></ul>
+</header>
+<main>
+  <div id="zone-carte">
+    <svg id="carte" role="img" aria-label="Carte de France"></svg>
+    <div id="consigne" hidden></div>
+    <div class="zoom">
+      <button id="plus" aria-label="Agrandir">+</button>
+      <button id="moins" aria-label="Réduire">−</button>
+      <button id="tout" aria-label="Voir toute la France">⌂</button>
+    </div>
+    <div id="legende"></div>
+  </div>
+  <aside id="fiche">
+    <button id="poignee" aria-label="Agrandir ou réduire la fiche"></button>
+    <div id="contenu"></div>
+  </aside>
+</main>
+<script src="geo.js"></script>
+<script src="donnees-regions.js"></script>
+<script src="donnees-gout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
