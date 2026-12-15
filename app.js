@@ -40,6 +40,7 @@ const score = (c, id) => progres[c + ":" + id] || 0;
 function noter(c, id, s) {
   progres[c + ":" + id] = Math.max(score(c, id), s);
   try { localStorage.setItem(CLE, JSON.stringify(progres)); } catch (e) {}
+  window.dispatchEvent(new Event("terroirs:change"));
 }
 const acquis = c => COUCHES[c].ids.filter(id => score(c, id) >= 1).length;
 
@@ -483,12 +484,17 @@ $("#contenu").addEventListener("click", ev => {
   else if (a === "suivant") suivant();
   else if (a === "fiche") choisir(choisi);
   else if (a === "retour" || a === "stop") changerCouche(couche);
-  else if (a === "effacer" && confirm("Effacer toute ta progression ?")) {
-    progres = {};
-    try { localStorage.removeItem(CLE); } catch (e) {}
-    changerCouche(couche);
-  }
+  else if (a === "effacer" && confirm("Effacer toute ta progression ?")) effacerTout();
 });
+async function effacerTout() {
+  // connecté : on efface aussi en ligne, sinon la progression reviendrait depuis un autre appareil
+  if (window.Sync && Sync.connecte()) {
+    try { await Sync.effacerDistant(); }
+    catch (e) { alert("Pas de connexion : impossible d'effacer aussi sur tes autres appareils. Réessaie avec du réseau."); return; }
+  }
+  Terroirs.effacer();
+  changerCouche(couche);
+}
 $("#poignee").onclick = () => $("#fiche").classList.toggle("grand");
 
 /* ---------- recherche ---------- */
@@ -522,6 +528,33 @@ res.addEventListener("click", ev => {
   res.hidden = true; champ.value = ""; champ.blur();
   changerCouche(c); choisir(id);
 });
+
+/* ---------- accroches pour la synchronisation (sync.js) ---------- */
+const CLE_VALIDE = /^(regions|departements|vins|fromages):[a-z0-9-]+$/;
+function actualiser() {
+  if (quiz) return;
+  dessiner(); jauge();
+  if (!document.querySelector("#panneau-compte")) { if (choisi !== null) fiche(choisi); else ficheAccueil(); }
+}
+window.Terroirs = {
+  lire: () => ({ ...progres }),
+  // garde le meilleur score de chaque élément ; rien n'est jamais baissé
+  fusionner(distant) {
+    let change = false;
+    for (const k in distant || {}) {
+      const v = Number(distant[k]);
+      if (CLE_VALIDE.test(k) && v > 0 && v <= 1 && v > (progres[k] || 0)) { progres[k] = v; change = true; }
+    }
+    if (change) { try { localStorage.setItem(CLE, JSON.stringify(progres)); } catch (e) {} actualiser(); }
+    return change;
+  },
+  effacer() {
+    progres = {};
+    try { localStorage.removeItem(CLE); } catch (e) {}
+    actualiser();
+  },
+  afficher
+};
 
 /* ---------- démarrage ---------- */
 $("#onglets").innerHTML = Object.keys(COUCHES).map(c => `<button data-couche="${c}">${COUCHES[c].titre}</button>`).join("");
